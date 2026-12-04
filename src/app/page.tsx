@@ -76,9 +76,9 @@ export default async function Home() {
             </div>
           </section>
         )}
-        <Contact variant="light-b" maxGroupUrl={content.maxGroupUrl} requestId={adminEnabled() ? randomUUID() : undefined} />
+        <Contact variant="light-b" requestId={adminEnabled() ? randomUUID() : undefined} />
       </main>
-      <Footer variant="light-b" maxGroupUrl={content.maxGroupUrl} />
+      <Footer variant="light-b" />
       <ScrollToTop />
     </>
   )

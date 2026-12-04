@@ -8,7 +8,7 @@ import { contact } from '@/content/contact'
 
 type Variant = 'light-a' | 'light-b'
 
-export default function Contact({ variant, requestId, maxGroupUrl }: { variant?: Variant; requestId?: string; maxGroupUrl?: string }) {
+export default function Contact({ variant, requestId }: { variant?: Variant; requestId?: string }) {
   const isLight = variant === 'light-a' || variant === 'light-b'
 
   const sectionBg = variant === 'light-a'
@@ -108,8 +108,7 @@ export default function Contact({ variant, requestId, maxGroupUrl }: { variant?:
             </m.div>
 
             <m.div variants={staggerItem} className="flex flex-wrap gap-3 mb-8 md:mb-12">
-              {contact.socials.map(s => s.sublabel === 'max' && maxGroupUrl
-                ? { ...s, href: maxGroupUrl, label: 'Написать в MAX' } : s).map(s => (
+              {contact.socials.map(s => (
                 <a
                   key={s.href}
                   href={s.href}

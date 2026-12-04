@@ -73,12 +73,6 @@ export async function save(form: FormData) {
       content.prices ??= {}
       content.prices[id] = { priceOnline: Number(online), priceOffline: Number(offline) }
     })
-  } else if (kind === 'max') {
-    const href = field(form, 'href', 1600)
-    const url = URL.canParse(href) ? new URL(href) : null
-    if (!url || url.origin !== 'https://max.ru' || url.username || url.password
-      || !/^\/join\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) redirect('/admin?notice=invalid')
-    await updateContent(content => { content.maxGroupUrl = url.href })
   } else if (kind === 'review') {
     const id = Number(form.get('id'))
     const name = field(form, 'name', 90)

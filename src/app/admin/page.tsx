@@ -100,17 +100,6 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             ))}
           </section>
           <section className="grid gap-4">
-            <h2 className="text-xl font-semibold">Написать в MAX</h2>
-            <form action={save} className={card}>
-              <input type="hidden" name="kind" value="max" />
-              <label>Ссылка-приглашение в группу MAX
-                <input className={input} type="url" name="href" defaultValue={content.maxGroupUrl}
-                  placeholder="https://max.ru/join/…" maxLength={1600} required />
-              </label>
-              <button className={button}>Сохранить ссылку</button>
-            </form>
-          </section>
-          <section className="grid gap-4">
             <h2 className="text-xl font-semibold">Страницы</h2>
             <details><summary className="mb-3 cursor-pointer">Добавить страницу</summary><MaterialForm /></details>
             {content.materials.map(material => (

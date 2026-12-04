@@ -11,7 +11,6 @@ export type Review = Testimonial & { hidden?: boolean }
 type Prices = Pick<PricingPlan, 'priceOnline' | 'priceOffline'>
 type Content = {
   prices?: Record<string, Prices>
-  maxGroupUrl?: string
   materials: Material[]
   articleLinks: Record<string, string>
   reviews: Review[]

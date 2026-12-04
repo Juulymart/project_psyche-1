@@ -1,11 +1,10 @@
 import { footer } from '@/content/footer'
 
 interface FooterProps {
-  maxGroupUrl?: string
   variant?: 'light-b'
 }
 
-export default function Footer({ variant, maxGroupUrl }: FooterProps) {
+export default function Footer({ variant }: FooterProps) {
   const isLight = variant === 'light-b'
 
   const bg = isLight ? '#FDF7F4' : '#15202D'
@@ -31,8 +30,7 @@ export default function Footer({ variant, maxGroupUrl }: FooterProps) {
 
           {/* Социальные сети */}
           <div className="flex gap-4">
-            {footer.socials.map(s => s.label === 'MAX' && maxGroupUrl
-              ? { ...s, href: maxGroupUrl, label: 'Написать в MAX' } : s).map(s => (
+            {footer.socials.map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
                 className="text-sm flex items-center gap-2 transition-all duration-200 hover:opacity-100 hover:-translate-y-0.5"
                 style={{ color: linkColor, fontFamily: 'var(--font-inter)' }}>
