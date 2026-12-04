@@ -83,6 +83,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             <button className={button}>Войти</button>
           </form>
         ) : <>
+          <Link href="/admin/requests" className="inline-block underline">Заявки на консультацию</Link>
           <section className="grid gap-4">
             <h2 className="text-xl font-semibold">Страницы</h2>
             <details><summary className="mb-3 cursor-pointer">Добавить страницу</summary><MaterialForm /></details>

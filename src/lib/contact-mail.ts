@@ -1,39 +1,36 @@
-import { createTransport } from 'nodemailer'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { markNotified, type ConsultationRequest } from './consultation-requests'
 
-function settings() {
-  const address = process.env.CONTACT_MAIL_ADDRESS?.trim()
-  const password = process.env.CONTACT_MAIL_PASSWORD
-  if (!address || !password) return null
-  return { address, password }
-}
-
-export function contactMailReady() {
-  return settings() !== null
-}
-
-export async function sendContactMail(name: string, replyTo: string) {
-  const config = settings()
-  if (!config) return false
-
-  const transport = createTransport({
-    host: 'smtp.mail.ru',
-    port: 465,
-    secure: true,
-    auth: { user: config.address, pass: config.password },
-    connectionTimeout: 5000,
-    greetingTimeout: 5000,
-    socketTimeout: 8000,
-  })
+export async function notifyNewRequest(request: ConsultationRequest) {
+  if (request.notifiedAt) return true
+  const from = process.env.CONTACT_NOTIFICATION_FROM
+  const to = process.env.CONTACT_NOTIFICATION_TO
+  const credentials = process.env.CREDENTIALS_DIRECTORY
+  if (!from || !to || !credentials) return false
 
   try {
-    const result = await transport.sendMail({
-      from: { name: 'мАртерапия', address: config.address },
-      to: [config.address],
-      replyTo: [{ address: replyTo, name: '' }],
-      subject: 'Заявка на консультацию с martherapy.ru',
-      text: `Имя: ${name}\nEmail для ответа: ${replyTo}`,
+    const key = (await readFile(join(credentials, 'contact-notification-key'), 'utf8')).trim()
+    if (!key) return false
+
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'consultation-request/' + request.id,
+      },
+      body: JSON.stringify({
+        from, to: [to],
+        subject: 'Новая заявка на консультацию',
+        text: 'На martherapy.ru поступила новая заявка. Откройте закрытый раздел https://martherapy.ru/admin/requests.',
+      }),
+      signal: AbortSignal.timeout(6000),
+      cache: 'no-store',
     })
-    return result.accepted.length === 1 && result.rejected.length === 0
+    if (!response.ok) return false
+    await markNotified(request)
+    return true
   } catch {
     return false
   }

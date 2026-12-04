@@ -43,9 +43,14 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 `SITE_CONTENT_DIR` (абсолютный путь вне папки сборки, доступный на запись
 пользователю службы). В резервную копию включите этот каталог.
 
-Для формы заявки задайте `CONTACT_MAIL_ADDRESS` (ящик Mail.ru для отправки и
-приёма писем) и `CONTACT_MAIL_PASSWORD` (пароль приложения Mail.ru). Укажите
-их в закрытом файле окружения службы.
+Форма записи и закрытый раздел `/admin/requests` включаются вместе с редактором.
+Имя и email сохраняются в подкаталоге `consultation-requests` внутри
+`SITE_CONTENT_DIR`. Для уведомлений через Resend задайте `CONTACT_NOTIFICATION_FROM`
+(адрес на подтверждённом домене отправки) и `CONTACT_NOTIFICATION_TO` (ящик
+для уведомлений). Ключ с разрешением на отправку подключите к службе через
+`LoadCredential=contact-notification-key:/путь/к/закрытому-файлу`. В письме
+только ссылка на раздел заявок. Если уведомление не отправилось, заявка
+остаётся в редакторе и отправку уведомления можно повторить вручную.
 
 Для Telegram-бота задайте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_RECIPIENT_ID`
 (числовой ID личного чата) и `TELEGRAM_WEBHOOK_SECRET` (случайная строка от 24

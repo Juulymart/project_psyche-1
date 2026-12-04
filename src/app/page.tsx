@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { articleCards, readContent } from '@/lib/site-content'
-import { contactMailReady } from '@/lib/contact-mail'
+import { randomUUID } from 'node:crypto'
+import { adminEnabled } from '@/lib/site-admin'
 import Navbar       from '@/components/layout/Navbar'
 import Footer       from '@/components/layout/Footer'
 import Hero         from '@/components/sections/Hero'
@@ -75,7 +76,7 @@ export default async function Home() {
             </div>
           </section>
         )}
-        <Contact variant="light-b" showForm={contactMailReady()} />
+        <Contact variant="light-b" requestId={adminEnabled() ? randomUUID() : undefined} />
       </main>
       <Footer variant="light-b" />
       <ScrollToTop />

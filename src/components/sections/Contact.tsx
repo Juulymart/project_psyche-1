@@ -8,7 +8,7 @@ import { contact } from '@/content/contact'
 
 type Variant = 'light-a' | 'light-b'
 
-export default function Contact({ variant, showForm = false }: { variant?: Variant; showForm?: boolean }) {
+export default function Contact({ variant, requestId }: { variant?: Variant; requestId?: string }) {
   const isLight = variant === 'light-a' || variant === 'light-b'
 
   const sectionBg = variant === 'light-a'
@@ -82,7 +82,7 @@ export default function Contact({ variant, showForm = false }: { variant?: Varia
               color: bodyColor, fontFamily: 'var(--font-open-sans)',
               lineHeight: 1.8, maxWidth: 400, fontSize: '1rem',
             }}>
-              {showForm ? 'Оставьте имя и email. Я отвечу вам и мы согласуем время консультации.' : contact.subtitle}
+              {requestId ? 'Оставьте имя и email. Я отвечу вам и мы согласуем время консультации.' : contact.subtitle}
             </m.p>
 
             <m.div variants={staggerItem} className="flex flex-col gap-4 md:gap-5 mb-8 md:mb-12">
@@ -148,7 +148,7 @@ export default function Contact({ variant, showForm = false }: { variant?: Varia
             viewport={viewportOnce}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            {showForm ? <RequestForm /> : <div className="rounded-3xl" style={{
+            {requestId ? <RequestForm id={requestId} /> : <div className="rounded-3xl" style={{
               padding: 'clamp(28px, 5vw, 44px)',
               background: rightPanelBg,
               border: `1px solid ${rightPanelBorder}`,
