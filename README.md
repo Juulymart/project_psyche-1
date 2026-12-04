@@ -43,11 +43,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 `SITE_CONTENT_DIR` (абсолютный путь вне папки сборки, доступный на запись
 пользователю службы). В резервную копию включите этот каталог.
 
-Для формы заявки и бота задайте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_RECIPIENT_ID`
+Для формы заявки задайте `CONTACT_MAIL_ADDRESS` (ящик Mail.ru для отправки и
+приёма писем) и `CONTACT_MAIL_PASSWORD` (пароль приложения Mail.ru). Укажите
+их в закрытом файле окружения службы.
+
+Для Telegram-бота задайте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_RECIPIENT_ID`
 (числовой ID личного чата) и `TELEGRAM_WEBHOOK_SECRET` (случайная строка от 24
 символов из букв, цифр, дефисов и подчёркиваний). После публикации обработчика
 запустите `node --env-file=/путь/к/закрытому-файлу scripts/telegram-webhook.mjs`.
-Проверьте `/start` и доставку заявок с сайта и из диалога.
+Проверьте `/start` и доставку заявок из диалога.
 
 Для запуска готовой сборки скопируйте `public` и `.next/static` в
 `.next/standalone/public` и `.next/standalone/.next/static` соответственно.

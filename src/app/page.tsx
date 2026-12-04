@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { articleCards, readContent } from '@/lib/site-content'
-import { telegramReady } from '@/lib/telegram'
+import { contactMailReady } from '@/lib/contact-mail'
 import Navbar       from '@/components/layout/Navbar'
 import Footer       from '@/components/layout/Footer'
 import Hero         from '@/components/sections/Hero'
@@ -75,7 +75,7 @@ export default async function Home() {
             </div>
           </section>
         )}
-        <Contact variant="light-b" showForm={telegramReady()} />
+        <Contact variant="light-b" showForm={contactMailReady()} />
       </main>
       <Footer variant="light-b" />
       <ScrollToTop />
