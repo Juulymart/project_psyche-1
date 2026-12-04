@@ -4,6 +4,7 @@ import { randomInt } from 'node:crypto'
 import { redirect } from 'next/navigation'
 import { articles } from '@/content/articles'
 import { closeSession, isAdmin, openSession } from '@/lib/site-admin'
+import initialPrices from '@/data/pricing.json'
 import { updateContent } from '@/lib/site-content'
 
 let loginAttempts: number[] = []
@@ -62,6 +63,22 @@ export async function save(form: FormData) {
       redirect('/admin?notice=invalid')
     }
     await updateContent(content => { content.articleLinks[id] = url.href })
+  } else if (kind === 'price') {
+    const id = field(form, 'id', 30)
+    const online = field(form, 'online', 8)
+    const offline = field(form, 'offline', 8)
+    if (!initialPrices.some(plan => plan.id === id) || !/^[1-9][0-9]{0,7}$/.test(online)
+      || !/^[1-9][0-9]{0,7}$/.test(offline)) redirect('/admin?notice=invalid')
+    await updateContent(content => {
+      content.prices ??= {}
+      content.prices[id] = { priceOnline: Number(online), priceOffline: Number(offline) }
+    })
+  } else if (kind === 'max') {
+    const href = field(form, 'href', 1600)
+    const url = URL.canParse(href) ? new URL(href) : null
+    if (!url || url.origin !== 'https://max.ru' || url.username || url.password
+      || !/^\/join\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) redirect('/admin?notice=invalid')
+    await updateContent(content => { content.maxGroupUrl = url.href })
   } else if (kind === 'review') {
     const id = Number(form.get('id'))
     const name = field(form, 'name', 90)

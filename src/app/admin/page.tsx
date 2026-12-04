@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { adminEnabled, isAdmin } from '@/lib/site-admin'
-import { articleCards, readContent, type Material, type Review } from '@/lib/site-content'
+import { articleCards, pricingPlans, readContent, type Material, type Review } from '@/lib/site-content'
 import { login, logout, save } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -84,6 +84,32 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           </form>
         ) : <>
           <Link href="/admin/requests" className="inline-block underline">Заявки на консультацию</Link>
+          <section className="grid gap-4">
+            <h2 className="text-xl font-semibold">Цены</h2>
+            {pricingPlans(content).map(plan => (
+              <form action={save} className={card} key={plan.id}>
+                <input type="hidden" name="kind" value="price" />
+                <input type="hidden" name="id" value={plan.id} />
+                <h3 className="font-semibold">{plan.title}</h3>
+                <label>Онлайн, ₽ <input className={input} name="online" type="number" min={1} max={99999999}
+                  defaultValue={plan.priceOnline} required /></label>
+                <label>Очно, ₽ <input className={input} name="offline" type="number" min={1} max={99999999}
+                  defaultValue={plan.priceOffline} required /></label>
+                <button className={button}>Сохранить цены</button>
+              </form>
+            ))}
+          </section>
+          <section className="grid gap-4">
+            <h2 className="text-xl font-semibold">Написать в MAX</h2>
+            <form action={save} className={card}>
+              <input type="hidden" name="kind" value="max" />
+              <label>Ссылка-приглашение в группу MAX
+                <input className={input} type="url" name="href" defaultValue={content.maxGroupUrl}
+                  placeholder="https://max.ru/join/…" maxLength={1600} required />
+              </label>
+              <button className={button}>Сохранить ссылку</button>
+            </form>
+          </section>
           <section className="grid gap-4">
             <h2 className="text-xl font-semibold">Страницы</h2>
             <details><summary className="mb-3 cursor-pointer">Добавить страницу</summary><MaterialForm /></details>

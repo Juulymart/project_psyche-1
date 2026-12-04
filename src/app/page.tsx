@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { articleCards, readContent } from '@/lib/site-content'
+import { articleCards, pricingPlans, readContent } from '@/lib/site-content'
 import { randomUUID } from 'node:crypto'
 import { adminEnabled } from '@/lib/site-admin'
 import Navbar       from '@/components/layout/Navbar'
@@ -52,7 +52,7 @@ export default async function Home() {
         <Fade from="#FBF2EE" to="#FAF7F4" />
         <Formats />
         <Fade from="#FAF7F4" to="#FDF7F4" />
-        <Pricing variant="light-b" />
+        <Pricing variant="light-b" plans={pricingPlans(content)} />
         <Fade from="#FDF7F4" to="#FAF7F4" />
         <Testimonials items={content.reviews.filter(review => !review.hidden)} />
         <Fade from="#FAF7F4" to="#F8F9FA" />
@@ -76,9 +76,9 @@ export default async function Home() {
             </div>
           </section>
         )}
-        <Contact variant="light-b" requestId={adminEnabled() ? randomUUID() : undefined} />
+        <Contact variant="light-b" maxGroupUrl={content.maxGroupUrl} requestId={adminEnabled() ? randomUUID() : undefined} />
       </main>
-      <Footer variant="light-b" />
+      <Footer variant="light-b" maxGroupUrl={content.maxGroupUrl} />
       <ScrollToTop />
     </>
   )

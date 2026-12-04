@@ -25,17 +25,16 @@ const cardVariants: Variants = {
 import pricingData from '@/data/pricing.json'
 import type { PricingPlan } from '@/types'
 
-const plans = pricingData as PricingPlan[]
-
 const sectionText = pricingSection
 
 type Variant = 'light-a' | 'light-b'
 
 interface PricingProps {
+  plans?: PricingPlan[]
   variant?: Variant
 }
 
-export default function Pricing({ variant }: PricingProps) {
+export default function Pricing({ variant, plans = pricingData }: PricingProps) {
   const isLight = variant === 'light-a' || variant === 'light-b'
 
   const sectionBg = variant === 'light-a'

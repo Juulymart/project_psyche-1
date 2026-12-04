@@ -3,11 +3,15 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { articles } from '@/content/articles'
 import initialReviews from '@/data/testimonials.json'
-import type { Testimonial } from '@/types'
+import initialPrices from '@/data/pricing.json'
+import type { PricingPlan, Testimonial } from '@/types'
 
 export type Material = { slug: string; title: string; body: string; published: boolean }
 export type Review = Testimonial & { hidden?: boolean }
+type Prices = Pick<PricingPlan, 'priceOnline' | 'priceOffline'>
 type Content = {
+  prices?: Record<string, Prices>
+  maxGroupUrl?: string
   materials: Material[]
   articleLinks: Record<string, string>
   reviews: Review[]
@@ -27,6 +31,16 @@ export async function readContent(): Promise<Content> {
     }
   }
   return { materials: [], articleLinks: {}, reviews: structuredClone(initialReviews) }
+}
+
+export function pricingPlans(content: Content): PricingPlan[] {
+  const plans = initialPrices.map(plan => ({ ...plan, ...content.prices?.[plan.id] }))
+  const single = plans.find(plan => plan.id === 'single')!
+  return plans.map(plan => plan.id === 'package' ? {
+    ...plan,
+    savingsOnline: Math.max(0, 5 * single.priceOnline - plan.priceOnline),
+    savingsOffline: Math.max(0, 5 * single.priceOffline - plan.priceOffline),
+  } : plan)
 }
 
 export function articleCards(content: Content) {
