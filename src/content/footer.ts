@@ -6,7 +6,7 @@ export const footer = {
   socials: [
     { href: 'https://t.me/juulymart',                                              label: 'Telegram',    icon: '✈️' },
     { href: 'https://t.me/martherapy',                                             label: 'ТГ‑канал',    icon: '📣' },
-    { href: 'https://max.ru/join/dGQVStfcY4VjgwJgRcVffEzdSlFN-rW3fYhZG9lqN44',   label: 'MAX',         icon: '💬' },
+    { href: 'https://max.ru/join/P1ofnTA-SkFSBThUO4bJcUmN-I_wMynt2hqnNmwjrkY',   label: 'Написать в MAX',         icon: '💬' },
   ],
   legal: {
     name: 'Самозанятая Погорелова Юлия Петровна',

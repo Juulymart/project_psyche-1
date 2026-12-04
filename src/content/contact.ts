@@ -9,7 +9,7 @@ export const contact = {
   socials: [
     { href: 'https://t.me/juulymart',                                            label: '@juulymart',  sublabel: 'telegram' },
     { href: 'https://t.me/martherapy',                                           label: 'martherapy',  sublabel: 'тг‑канал' },
-    { href: 'https://max.ru/join/dGQVStfcY4VjgwJgRcVffEzdSlFN-rW3fYhZG9lqN44', label: 'MAX канал',   sublabel: 'max' },
+    { href: 'https://max.ru/join/P1ofnTA-SkFSBThUO4bJcUmN-I_wMynt2hqnNmwjrkY', label: 'Написать в MAX',   sublabel: 'max' },
   ],
   botUsername: 'martherapy_clientsbot',
 }
