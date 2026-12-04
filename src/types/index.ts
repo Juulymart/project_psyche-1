@@ -3,7 +3,7 @@ export interface Testimonial {
   before: string
   after: string
   name: string
-  age: number
+  age?: number
   photo?: string
 }
 

@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/preview-b/'],
+        disallow: ['/api/', '/admin', '/preview-b/'],
       },
     ],
     sitemap: 'https://martherapy.ru/sitemap.xml',

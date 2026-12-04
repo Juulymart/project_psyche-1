@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Редактор и заявки
+
+На VPS для одного процесса Next.js задайте переменные окружения через закрытый
+файл службы. Для редактора на `/admin` нужны `SITE_ADMIN_PASSWORD` (не менее 20
+символов), `SITE_SESSION_SECRET` (случайная строка от 32 символов) и
+`SITE_CONTENT_DIR` (абсолютный путь вне папки сборки, доступный на запись
+пользователю службы). В резервную копию включите этот каталог.
+
+Для формы заявки и бота задайте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_RECIPIENT_ID`
+(числовой ID личного чата) и `TELEGRAM_WEBHOOK_SECRET` (случайная строка от 24
+символов из букв, цифр, дефисов и подчёркиваний). После публикации обработчика
+запустите `node --env-file=/путь/к/закрытому-файлу scripts/telegram-webhook.mjs`.
+Проверьте `/start` и доставку заявок с сайта и из диалога.
+
+Для запуска готовой сборки скопируйте `public` и `.next/static` в
+`.next/standalone/public` и `.next/standalone/.next/static` соответственно.
+Запустите `node server.js` из каталога сборки. За Caddy процесс должен слушать
+локальный адрес. Рабочий сайт можно переключить после проверки сборки на
+отдельном локальном порту.

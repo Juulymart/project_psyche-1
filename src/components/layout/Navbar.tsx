@@ -68,11 +68,13 @@ export default function Navbar() {
           ? '0 12px 40px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2)'
           : '0 4px 24px rgba(0,0,0,0.2)',
         padding: 'clamp(5px,1.2vw,7px) clamp(5px,1.2vw,7px) clamp(5px,1.2vw,7px) clamp(12px,2.5vw,20px)',
+        width: 'max-content',
+        maxWidth: 'calc(100vw - 20px)',
         whiteSpace: 'nowrap',
         overflow: 'hidden',
       }}
     >
-      <div className="flex items-center gap-3 md:gap-8">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-8">
         {/* Навигация с limelight */}
         <nav
           ref={navRef}
@@ -135,6 +137,13 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
+
+        <a
+          href="https://journal.martherapy.ru/"
+          className="shrink-0 rounded-full border border-white/25 px-3 py-2 text-center text-xs font-medium text-white hover:bg-white/10"
+        >
+          Кабинет КПТ
+        </a>
 
         {/* CTA */}
         <HolographicButton

@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import { articleCards, readContent } from '@/lib/site-content'
+import { telegramReady } from '@/lib/telegram'
 import Navbar       from '@/components/layout/Navbar'
 import Footer       from '@/components/layout/Footer'
 import Hero         from '@/components/sections/Hero'
@@ -29,7 +32,11 @@ function Fade({ from, to }: { from: string; to: string }) {
   )
 }
 
-export default function Home() {
+export const dynamic = 'force-dynamic'
+
+export default async function Home() {
+  const content = await readContent()
+  const materials = content.materials.filter(material => material.published)
   return (
     <>
       <Navbar />
@@ -46,13 +53,29 @@ export default function Home() {
         <Fade from="#FAF7F4" to="#FDF7F4" />
         <Pricing variant="light-b" />
         <Fade from="#FDF7F4" to="#FAF7F4" />
-        <Testimonials />
+        <Testimonials items={content.reviews.filter(review => !review.hidden)} />
         <Fade from="#FAF7F4" to="#F8F9FA" />
         <FAQ />
         <Fade from="#F8F9FA" to="#F8F9FA" />
-        <Blog />
+        <Blog articles={articleCards(content)} />
         <Fade from="#F8F9FA" to="#FDF7F4" />
-        <Contact variant="light-b" />
+        {materials.length > 0 && (
+          <section className="bg-[#FAF7F4] px-5 py-14 text-[#2C3E50]">
+            <div className="mx-auto max-w-6xl">
+              <h2 className="mb-5 text-2xl font-semibold">Анонсы и материалы</h2>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {materials.map(material => (
+                  <li key={material.slug}>
+                    <Link href={'/materialy/' + material.slug} className="block rounded-xl border border-[#e4d6ce] bg-white px-5 py-4 underline">
+                      {material.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+        <Contact variant="light-b" showForm={telegramReady()} />
       </main>
       <Footer variant="light-b" />
       <ScrollToTop />

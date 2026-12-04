@@ -9,7 +9,7 @@ export interface CircularTestimonialItem {
   before: string
   after: string
   name: string
-  age: number
+  age?: number
   photo?: string
 }
 
@@ -79,7 +79,7 @@ export function CircularTestimonials({
   // autoplay намеренно убран — только кнопка вперёд
   useEffect(() => { void autoplay; void autoplayInterval }, [])
 
-  const current = testimonials[active]
+  const current = testimonials[active % testimonials.length]
 
   const ease = [0.22, 1, 0.36, 1] as [number, number, number, number]
   const variants: Variants = {
@@ -259,7 +259,7 @@ export function CircularTestimonials({
                 fontWeight: 600,
                 color: name,
               }}>
-                {current.name}, {ageLabel(current.age)}
+                {current.name}{current.age ? `, ${ageLabel(current.age)}` : ''}
               </span>
             </div>
           </m.div>

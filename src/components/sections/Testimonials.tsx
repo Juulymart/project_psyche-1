@@ -6,9 +6,8 @@ import { CircularTestimonials } from '@/components/ui/circular-testimonials'
 import testimonialsData from '@/data/testimonials.json'
 import type { Testimonial } from '@/types'
 
-const items = testimonialsData as Testimonial[]
-
-export default function Testimonials() {
+export default function Testimonials({ items = testimonialsData }: { items?: Testimonial[] }) {
+  if (!items.length) return null
   return (
     <section id="testimonials" className="py-20 md:py-32" style={{ background: '#FAF7F4' }}>
       <div className="max-w-5xl mx-auto px-5 sm:px-8 md:px-10">

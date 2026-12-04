@@ -1,13 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import RequestForm from './RequestForm'
 import { m } from 'framer-motion'
 import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations'
 import { contact } from '@/content/contact'
 
 type Variant = 'light-a' | 'light-b'
 
-export default function Contact({ variant }: { variant?: Variant }) {
+export default function Contact({ variant, showForm = false }: { variant?: Variant; showForm?: boolean }) {
   const isLight = variant === 'light-a' || variant === 'light-b'
 
   const sectionBg = variant === 'light-a'
@@ -248,6 +249,7 @@ export default function Contact({ variant }: { variant?: Variant }) {
               </p>
 
             </div>
+            {showForm && <RequestForm />}
           </m.div>
 
         </div>

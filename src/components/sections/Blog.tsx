@@ -1,5 +1,6 @@
 'use client'
 
+import { articles as defaultArticles } from '@/content/articles'
 import { m } from 'framer-motion'
 import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations'
 
@@ -79,14 +80,8 @@ function SketchStar() {
 }
 
 /* ── Article data ── */
-const articles = [
+const illustrations = [
   {
-    id: 1,
-    tag: 'самосаботаж',
-    title: 'Самосаботаж: почему мы мешаем себе меняться',
-    text: 'О внутреннем сопротивлении, амбивалентности и том, почему «знаю, но не делаю» — это не слабость воли.',
-    cta: 'Читать',
-    href: 'https://www.b17.ru/article/syansya/',
     bg: 'rgba(216,180,160,0.12)',
     accent: 'rgba(216,180,160,0.35)',
     sketch: <SketchFeather />,
@@ -98,12 +93,6 @@ const articles = [
     ],
   },
   {
-    id: 2,
-    tag: 'восприятие',
-    title: 'Синестезия: когда чувства переплетаются',
-    text: 'Цвета у звуков, вкус у слов — феномен, который встречается чаще, чем кажется, и многое говорит о творческом восприятии.',
-    cta: 'Читать',
-    href: 'https://www.b17.ru/article/sinestezia/',
     bg: 'rgba(74,111,165,0.1)',
     accent: 'rgba(74,111,165,0.3)',
     sketch: <SketchBook />,
@@ -115,12 +104,6 @@ const articles = [
     ],
   },
   {
-    id: 3,
-    tag: 'архетипы',
-    title: 'Архетипы: кто управляет вашим сценарием?',
-    text: 'Бунтарь, Жертва, Творец — знакомство с внутренними персонажами, которые пишут вашу историю.',
-    cta: 'Читать',
-    href: 'https://t.me/martherapy',
     bg: 'rgba(44,62,80,0.06)',
     accent: 'rgba(44,62,80,0.2)',
     sketch: <SketchStar />,
@@ -133,7 +116,8 @@ const articles = [
   },
 ]
 
-export default function Blog() {
+export default function Blog({ articles = defaultArticles }: { articles?: typeof defaultArticles }) {
+  const cards = articles.map((entry, index) => ({ ...entry, ...illustrations[index % illustrations.length] }))
   return (
     <section id="blog" className="py-20 md:py-32" style={{ background: '#F8F9FA' }}>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
@@ -176,7 +160,7 @@ export default function Blog() {
           viewport={viewportOnce}
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5"
         >
-          {articles.map((article) => (
+          {cards.map(article => (
             <m.article
               key={article.id}
               variants={staggerItem}
@@ -208,97 +192,97 @@ export default function Blog() {
                 >
                   {article.sparkles.map((s, i) => (
                     <circle key={i} cx={s.cx} cy={s.cy} r={s.r} fill={article.accent} />
-                  ))}
-                </svg>
+                ))}
+              </svg>
 
-                {/* Decorative arc */}
-                <svg
-                  width="160" height="160"
-                  viewBox="0 0 160 160"
-                  style={{ position: 'absolute', opacity: 0.12 }}
-                >
-                  <circle cx="80" cy="80" r="64" stroke="#2C3E50" strokeWidth="1" fill="none" strokeDasharray="4 8" />
-                  <circle cx="80" cy="80" r="48" stroke="#2C3E50" strokeWidth="0.7" fill="none" />
-                </svg>
+              {/* Decorative arc */}
+              <svg
+                width="160" height="160"
+                viewBox="0 0 160 160"
+                style={{ position: 'absolute', opacity: 0.12 }}
+              >
+                <circle cx="80" cy="80" r="64" stroke="#2C3E50" strokeWidth="1" fill="none" strokeDasharray="4 8" />
+                <circle cx="80" cy="80" r="48" stroke="#2C3E50" strokeWidth="0.7" fill="none" />
+              </svg>
 
-                {/* Sketch */}
+              {/* Sketch */}
+              <div
+                className="relative z-10 transition-transform duration-500"
+                style={{ transform: 'translateY(0)', }}
+              >
                 <div
-                  className="relative z-10 transition-transform duration-500"
-                  style={{ transform: 'translateY(0)', }}
+                  style={{
+                    transition: 'transform 0.4s ease',
+                  }}
+                  className="group-hover:scale-110"
                 >
-                  <div
-                    style={{
-                      transition: 'transform 0.4s ease',
-                    }}
-                    className="group-hover:scale-110"
-                  >
-                    {article.sketch}
-                  </div>
+                  {article.sketch}
                 </div>
               </div>
+            </div>
 
-              {/* Card body */}
-              <div className="flex flex-col gap-3 p-6 flex-1">
-                {/* Tag */}
+            {/* Card body */}
+            <div className="flex flex-col gap-3 p-6 flex-1">
+              {/* Tag */}
+              <span
+                className="text-xs font-semibold uppercase tracking-[0.12em]"
+                style={{ color: '#D8B4A0', fontFamily: 'var(--font-inter)' }}
+              >
+                {article.tag}
+              </span>
+
+              {/* Title */}
+              <h3
+                style={{
+                  fontFamily: 'var(--font-cormorant)',
+                  fontSize: 'clamp(1.2rem, 2vw, 1.4rem)',
+                  fontWeight: 600,
+                  color: '#2C3E50',
+                  lineHeight: 1.25,
+                }}
+              >
+                {article.title}
+              </h3>
+
+              {/* Text */}
+              <p
+                className="flex-1"
+                style={{
+                  color: '#5D6F83',
+                  fontFamily: 'var(--font-open-sans)',
+                  fontSize: '0.9rem',
+                  lineHeight: 1.75,
+                }}
+              >
+                {article.text}
+              </p>
+
+              {/* CTA */}
+              <a
+                href={article.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-2 group/link"
+                style={{
+                  color: '#4A6FA5',
+                  fontFamily: 'var(--font-inter)',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  transition: 'gap 0.2s ease',
+                }}
+              >
+                <span>Читать</span>
                 <span
-                  className="text-xs font-semibold uppercase tracking-[0.12em]"
-                  style={{ color: '#D8B4A0', fontFamily: 'var(--font-inter)' }}
-                >
-                  {article.tag}
-                </span>
-
-                {/* Title */}
-                <h3
                   style={{
-                    fontFamily: 'var(--font-cormorant)',
-                    fontSize: 'clamp(1.2rem, 2vw, 1.4rem)',
-                    fontWeight: 600,
-                    color: '#2C3E50',
-                    lineHeight: 1.25,
+                    display: 'inline-block',
+                    transition: 'transform 0.2s ease',
                   }}
-                >
-                  {article.title}
-                </h3>
-
-                {/* Text */}
-                <p
-                  className="flex-1"
-                  style={{
-                    color: '#5D6F83',
-                    fontFamily: 'var(--font-open-sans)',
-                    fontSize: '0.9rem',
-                    lineHeight: 1.75,
-                  }}
-                >
-                  {article.text}
-                </p>
-
-                {/* CTA */}
-                <a
-                  href={article.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-2 group/link"
-                  style={{
-                    color: '#4A6FA5',
-                    fontFamily: 'var(--font-inter)',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    textDecoration: 'none',
-                    transition: 'gap 0.2s ease',
-                  }}
-                >
-                  <span>{article.cta}</span>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      transition: 'transform 0.2s ease',
-                    }}
-                    className="group-hover/link:translate-x-1"
-                  >→</span>
-                </a>
-              </div>
-            </m.article>
+                  className="group-hover/link:translate-x-1"
+                >→</span>
+              </a>
+            </div>
+          </m.article>
           ))}
         </m.div>
 
