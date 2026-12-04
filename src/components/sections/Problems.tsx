@@ -188,16 +188,6 @@ export default function Problems() {
           >
             {problems.title}
           </h2>
-          <p
-            style={{
-              color: '#5D6F83',
-              maxWidth: 480,
-              fontFamily: 'var(--font-open-sans)',
-              lineHeight: 1.75,
-            }}
-          >
-            {problems.subtitle}
-          </p>
         </m.div>
 
         {/* 2×2 сетка: на мобиле 1 колонка, на md+ 2 колонки */}
@@ -207,13 +197,15 @@ export default function Problems() {
           ))}
         </div>
 
-        {/* Итоговая строка */}
+        <p className="mt-12" style={{ color: '#5D6F83', fontFamily: 'var(--font-open-sans)', lineHeight: 1.75 }}>
+          {problems.subtitle}
+        </p>
         <m.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={viewportOnce}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-12 text-base"
+          className="mt-3 text-base"
           style={{
             color: '#5D6F83',
             fontFamily: 'var(--font-open-sans)',
